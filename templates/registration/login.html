@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section" style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+    <div class="container" style="width: 100%; max-width: 500px;">
+        <div class="service-card" style="text-align: center; padding: 3rem 2rem;">
+            <h2 class="reveal" style="margin-bottom: 2rem;">Client Login</h2>
+
+            {% if form.errors %}
+            <div
+                style="background: rgba(255, 0, 0, 0.1); border: 1px solid red; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px; color: #ff6b6b;">
+                <p>Your username and password didn't match. Please try again.</p>
+            </div>
+            {% endif %}
+
+            <form method="post" class="reveal delay-200">
+                {% csrf_token %}
+
+                <div style="margin-bottom: 1.5rem; text-align: left;">
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; color: var(--color-text-muted);">Username</label>
+                    <input type="text" name="username" autofocus required
+                        style="width: 100%; padding: 1rem; background: rgba(2, 12, 27, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: white; border-radius: 6px;">
+                </div>
+
+                <div style="margin-bottom: 2rem; text-align: left;">
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; color: var(--color-text-muted);">Password</label>
+                    <input type="password" name="password" required
+                        style="width: 100%; padding: 1rem; background: rgba(2, 12, 27, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: white; border-radius: 6px;">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                <input type="hidden" name="next" value="{{ next }}">
+            </form>
+
+            <p style="margin-top: 1.5rem; color: var(--color-text-muted); font-size: 0.9rem;">
+                Forgot password? <a href="#" style="color: var(--color-accent);">Contact Support</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

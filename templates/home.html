@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="hero" class="section">
+    <div class="container">
+        <div class="hero-content">
+            <h3 id="hero-subtitle" class="reveal"
+                style="color: var(--color-accent); font-family: var(--font-body); letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">
+                Financial Clarity</h3>
+            <h1 id="hero-title" class="reveal delay-200">Strategizing Your<br>Financial Future</h1>
+            <p id="hero-bio" class="reveal delay-400"
+                style="max-width: 600px; margin-top: 1.5rem; font-size: 1.1rem; color: var(--color-text-muted);">
+                With over a decade of experience, I provide strategic financial guidance to businesses and individuals.
+                My mission is to simplify the complex world of finance.
+            </p>
+            <div class="reveal delay-400" style="margin-top: 2rem;">
+                <a href="#contact" class="btn btn-primary">Schedule Consultation</a>
+                <a href="{% url 'services' %}" class="btn" style="margin-left: 1rem;">View Services</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Preview -->
+<section id="about" class="section" style="background-color: var(--color-primary-light);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <div class="profile-img-container reveal">
+                <img src="{% static 'images/portrait.png' %}" alt="Saravanan" class="profile-img">
+            </div>
+            <div>
+                <h2 class="reveal delay-200">About Me</h2>
+                <div class="reveal delay-400">
+                    <p style="margin-bottom: 1.5rem;">I am a Certified Public Accountant (CPA) dedicated to helping you
+                        achieve your financial goals with precision and integrity.</p>
+                    <ul style="list-style: none; margin-bottom: 2rem;">
+                        <li style="margin-bottom: 0.5rem;">✓ Certified Public Accountant (CPA)</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Master of Science in Taxation</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Strategic Business Advisor</li>
+                    </ul>
+                    <a href="{% url 'about' %}" style="color: var(--color-accent); text-decoration: underline;">Read
+                        Full Bio &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section id="services" class="section">
+    <div class="container">
+        <h2 class="reveal">Our Expertise</h2>
+        <div class="reveal delay-200"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: stretch;">
+            {% for service in services %}
+            <div class="service-card"
+                style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div>
+                    <div style="color: var(--color-accent); font-size: 2rem; margin-bottom: 1rem;">{{ service.icon }}
+                    </div>
+                    <h3 style="font-size: 1.25rem; color: var(--color-white); margin-bottom: 1rem;">{{ service.title }}
+                    </h3>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">{{
+                        service.description|truncatechars:100 }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

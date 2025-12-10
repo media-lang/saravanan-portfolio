@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="section" style="padding-top: 8rem; padding-bottom: 4rem; text-align: center;">
+    <div class="container">
+        <h1 class="reveal">About Saravanan</h1>
+        <p class="reveal delay-200" style="font-size: 1.25rem; color: var(--color-accent);">Integrity. Precision.
+            Vision.</p>
+    </div>
+</section>
+
+<!-- Bio Section -->
+<section class="section" style="background-color: var(--color-primary-light);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+            <div class="reveal">
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    Saravanan is a Certified Public Accountant (CPA) with over 15 years of experience in the
+                    financial sector.
+                    Specializing in tax strategy for small businesses and high-net-worth individuals, he has helped
+                    thousands of clients
+                    navigate the complexities of the tax code to keep more of what they earn.
+                </p>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    Before starting his private practice, Saravanan worked as a Senior Auditor at a Big 4 firm, giving
+                    him
+                    unique insight
+                    into corporate finance and regulatory compliance. He believes that financial peace of mind is not
+                    just about numbers—it's about
+                    planning for the future you want.
+                </p>
+            </div>
+            <div class="reveal delay-200">
+                <div
+                    style="background: rgba(10, 25, 47, 0.5); padding: 2rem; border-radius: 8px; border: 1px solid var(--color-accent);">
+                    <h3 style="margin-bottom: 1.5rem;">Certifications & Memberships</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                            <span style="color: var(--color-accent); margin-right: 1rem;">✦</span>
+                            Certified Public Accountant (CPA) - NY State
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                            <span style="color: var(--color-accent); margin-right: 1rem;">✦</span>
+                            Master of Science in Taxation (MST)
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                            <span style="color: var(--color-accent); margin-right: 1rem;">✦</span>
+                            American Institute of CPAs (AICPA) Member
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                            <span style="color: var(--color-accent); margin-right: 1rem;">✦</span>
+                            QuickBooks ProAdvisor
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section -->
+<section class="section">
+    <div class="container">
+        <h2 class="reveal" style="text-align: center;">Our Core Values</h2>
+        <div class="reveal delay-200"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="service-card">
+                <h3>Transparency</h3>
+                <p>We explain every number. No hidden fees, no jargon. Just clear, actionable financial advice.</p>
+            </div>
+            <div class="service-card">
+                <h3>Proactivity</h3>
+                <p>We don't just record history; we help you shape it. We plan for tax season all year round.</p>
+            </div>
+            <div class="service-card">
+                <h3>Privacy</h3>
+                <p>Your data is sacred. We utilize bank-level encryption and security protocols to protect your assets.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section" style="padding-top: 8rem; text-align: center;">
+    <div class="container">
+        <h1 class="reveal">Our Expertise</h1>
+        <p class="reveal delay-200" style="font-size: 1.25rem; color: var(--color-text-muted);">Comprehensive financial
+            solutions tailored to your unique needs.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="reveal delay-200"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; align-items: stretch;">
+            {% for service in services %}
+            <div class="service-card"
+                style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div>
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">{{ service.icon }}</div>
+                    <h3 style="color: var(--color-white); margin-bottom: 1rem;">{{ service.title }}</h3>
+                    <p style="margin-bottom: 1.5rem;">{{ service.description }}</p>
+                    {% if service.price_display %}
+                    <p style="color: var(--color-accent); font-weight: bold; margin-bottom: 1rem;">{{
+                        service.price_display }}</p>
+                    {% endif %}
+                </div>
+                <a href="{% url 'contact' %}" class="btn" style="align-self: flex-start; text-decoration: none;">Learn
+                    More</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="section" style="background-color: var(--color-primary-light);">
+    <div class="container">
+        <h2 class="reveal" style="text-align: center;">Engagement Models</h2>
+        <div class="reveal delay-200"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; align-items: stretch;">
+            <!-- Starter -->
+            <div class="service-card"
+                style="text-align: center; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div>
+                    <h3>Annual Filing</h3>
+                    <div style="font-size: 2.5rem; color: var(--color-accent); font-weight: bold; margin: 1.5rem 0;">
+                        $499<span style="font-size: 1rem; color: var(--color-text-muted);">/year</span></div>
+                    <p>Perfect for individuals and freelancers.</p>
+                </div>
+                <a href="{% url 'contact' %}" class="btn" style="margin-top: 1.5rem; display: inline-block;">Get
+                    Started</a>
+            </div>
+            <!-- Business -->
+            <div class="service-card"
+                style="text-align: center; border-color: var(--color-accent); display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div>
+                    <h3>Business Growth</h3>
+                    <div style="font-size: 2.5rem; color: var(--color-accent); font-weight: bold; margin: 1.5rem 0;">
+                        $299<span style="font-size: 1rem; color: var(--color-text-muted);">/mo</span></div>
+                    <p>Full bookkeeping & quarterly strategy.</p>
+                </div>
+                <a href="{% url 'contact' %}" class="btn btn-primary"
+                    style="margin-top: 1.5rem; display: inline-block;">Most Popular</a>
+            </div>
+            <!-- Enterprise -->
+            <div class="service-card"
+                style="text-align: center; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div>
+                    <h3>Enterprise</h3>
+                    <div style="font-size: 2.5rem; color: var(--color-accent); font-weight: bold; margin: 1.5rem 0;">
+                        Custom
+                    </div>
+                    <p>Audits, CFO services & complex tax.</p>
+                </div>
+                <a href="{% url 'contact' %}" class="btn" style="margin-top: 1.5rem; display: inline-block;">Contact
+                    Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

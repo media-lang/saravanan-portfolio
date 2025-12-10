@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section" style="padding-top: 8rem;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+            <!-- Contact Info -->
+            <div class="reveal">
+                <h1>Get in Touch</h1>
+                <p style="font-size: 1.25rem; margin-bottom: 2rem; color: var(--color-text-muted);">
+                    Ready to take control of your finances? Schedule a consultation or send us a message.
+                </p>
+
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Office</h3>
+                    <p>123 Financial District Blvd, Suite 400<br>New York, NY 10005</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Direct Contact</h3>
+                    <p>Phone: (555) 123-4567<br>Email: hello@saravanancpa.com</p>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: 0.5rem;">Hours</h3>
+                    <p>Mon - Fri: 9:00 AM - 6:00 PM<br>Sat - Sun: Closed</p>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="reveal delay-200">
+                <form action="#" method="post"
+                    style="background: rgba(17, 34, 64, 0.5); padding: 2rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                    {% csrf_token %}
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem;">Full Name</label>
+                        <input type="text" name="name"
+                            style="width: 100%; padding: 1rem; background: rgba(2, 12, 27, 0.7); border: 1px solid var(--color-text-muted); color: white; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem;">Email Address</label>
+                        <input type="email" name="email"
+                            style="width: 100%; padding: 1rem; background: rgba(2, 12, 27, 0.7); border: 1px solid var(--color-text-muted); color: white; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem;">Service Needed</label>
+                        <select name="service"
+                            style="width: 100%; padding: 1rem; background: rgba(2, 12, 27, 0.7); border: 1px solid var(--color-text-muted); color: white; border-radius: 4px;">
+                            <option>Tax Preparation</option>
+                            <option>Bookkeeping</option>
+                            <option>Consulting</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem;">Message</label>
+                        <textarea name="message" rows="5"
+                            style="width: 100%; padding: 1rem; background: rgba(2, 12, 27, 0.7); border: 1px solid var(--color-text-muted); color: white; border-radius: 4px;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; text-align: center; color: var(--color-text-muted);">
+                        We typically reply within 24 hours.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

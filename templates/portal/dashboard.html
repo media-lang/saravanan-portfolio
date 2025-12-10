@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section container">
+    <h1 class="reveal">Welcome, {{ user.first_name|default:user.username }}</h1>
+    <p class="reveal delay-200" style="color: var(--color-text-muted);">Here is your financial overview.</p>
+
+    <div class="reveal delay-400"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+
+        <!-- Card 1: Tax Status -->
+        <div class="service-card">
+            <h3>Tax Status</h3>
+            <div style="font-size: 2rem; color: var(--color-accent); margin: 1rem 0; font-weight: bold;">
+                {{ profile.tax_status|default:"Pending Profile" }}
+            </div>
+            {% if profile.last_filing_date %}
+            <p>Last Filing: <span style="color: var(--color-white);">{{ profile.last_filing_date }}</span></p>
+            {% else %}
+            <p>Status updated recently.</p>
+            {% endif %}
+        </div>
+
+        <!-- Card 2: Messages -->
+        <div class="service-card">
+            <h3>Messages</h3>
+            <p>0 Unread messages from Saravanan.</p>
+            <button class="btn btn-sm" style="margin-top: 1rem;">View Inbox</button>
+        </div>
+
+        <!-- Card 3: Documents -->
+        <div class="service-card">
+            <h3>Documents</h3>
+            <p style="font-size: 1.1rem; color: var(--color-white); margin-bottom: 1rem;">{{ documents.count }} Files
+                Available</p>
+
+            <ul style="margin-bottom: 1.5rem; list-style: none; color: var(--color-text-muted);">
+                {% for doc in documents %}
+                <li
+                    style="margin-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
+                    <a href="{{ doc.file.url }}" target="_blank"
+                        style="color: var(--color-text-main); display: flex; align-items: center;">
+                        <span style="color: var(--color-accent); margin-right: 0.5rem;">⬇</span> {{ doc.title }}
+                    </a>
+                </li>
+                {% empty %}
+                <li>No documents uploaded yet.</li>
+                {% endfor %}
+            </ul>
+            <a href="{% url 'portal:upload' %}" class="btn btn-sm"
+                style="width: 100%; text-align: center; display: block;">Upload New</a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
